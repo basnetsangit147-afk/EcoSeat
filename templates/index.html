@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EcoSeat</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #ecfdf5;
+    transition: 0.4s;
+}
+
+/* DARK MODE */
+.dark {
+    background: #0f172a;
+    color: white;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: white;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.dark nav { background:#111827; }
+
+nav img {
+    height: 90px;
+    transition: 0.3s;
+}
+nav img:hover { transform: scale(1.1); }
+
+nav div span {
+    margin: 0 15px;
+    cursor: pointer;
+    position: relative;
+}
+nav div span::after {
+    content:"";
+    position:absolute;
+    bottom:-5px;
+    left:0;
+    width:0%;
+    height:2px;
+    background:#065f46;
+    transition:0.3s;
+}
+nav div span:hover::after { width:100%; }
+
+/* HERO */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px;
+    background: linear-gradient(to right, #d1fae5, #a7f3d0);
+}
+.dark .hero {
+    background: linear-gradient(to right, #020617, #0f172a);
+}
+
+.hero-text h1 {
+    font-size: 60px;
+    color: #065f46;
+    animation: fadeIn 1s ease;
+}
+
+.hero-text p {
+    font-size: 18px;
+    animation: fadeIn 1.5s ease;
+}
+
+.hero button {
+    padding: 15px 30px;
+    background: #065f46;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    margin-top: 20px;
+    cursor:pointer;
+}
+
+.hero button:hover {
+    transform: scale(1.1);
+}
+
+.hero img {
+    width: 350px;
+    animation: float 3s ease-in-out infinite;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+/* ANIMATIONS */
+@keyframes float {
+    0% { transform: translateY(0px);}
+    50% { transform: translateY(-20px);}
+    100% { transform: translateY(0px);}
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.8s ease;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 80px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    width: 220px;
+    transition: 0.4s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+.dark .card { background:#1e293b; }
+
+.card::before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+    transition:0.5s;
+}
+.card:hover::before { left:100%; }
+
+.card:hover {
+    transform: translateY(-15px) scale(1.07);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* FEATURES */
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 60px;
+    text-align: center;
+}
+
+/* ABOUT */
+.about {
+    padding: 80px;
+    text-align: center;
+}
+
+/* CTA */
+.cta {
+    text-align: center;
+    padding: 80px;
+    background: #065f46;
+    color: white;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: white;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.3s;
+}
+.popup.active {
+    opacity:1;
+    pointer-events:auto;
+}
+.popup-box {
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    transform:scale(0.7);
+    transition:0.3s;
+}
+.popup.active .popup-box {
+    transform:scale(1);
+}
+
+/* PRODUCT SHOWCASE */
+.showcase img {
+    width: 220px;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+.showcase img:hover {
+    transform: scale(1.1) rotate(2deg);
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<img src="/static/logo.png">
+
+<div>
+<span onclick="scrollToSection('about')">Why EcoSeat</span>
+<span onclick="scrollToSection('features')">How It Works</span>
+<span onclick="scrollToSection('cards')">Use Cases</span>
+</div>
+
+<div>
+<button onclick="buyNow()">Buy Now</button>
+<button onclick="toggleDark()">🌙</button>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-text">
+<h1>Stay Clean Anywhere</h1>
+<p>Portable, eco-friendly toilet seat covers for hygiene in public spaces.</p>
+<button onclick="buyNow()">Get Yours Now</button>
+</div>
+<img src="/static/hero.png">
+</section>
+
+<section class="about reveal">
+<h2>See EcoSeat in Action</h2>
+
+<div style="display:flex;justify-content:center;align-items:center;gap:60px;flex-wrap:wrap;margin-top:50px;">
+
+<!-- MAIN PRODUCT -->
+<img src="/static/hero.png" style="width:260px;animation: float 3s infinite;">
+
+<!-- BENEFITS TEXT -->
+<div style="max-width:300px;text-align:left;">
+<h3>Portable & Compact</h3>
+<p>Carry it anywhere — travel, festivals, public spaces.</p>
+
+<h3>Instant Hygiene</h3>
+<p>Use in seconds. No stress, no contact.</p>
+
+<h3>Eco Friendly</h3>
+<p>Flushable & biodegradable material.</p>
+</div>
+
+</div>
+</section>
+
+
+<section class="cards reveal">
+
+<a href="/travel"><div class="card">
+<img src="/static/Travel.png">
+<h3>Travel</h3>
+<p>Stay clean anywhere</p>
+</div></a>
+
+<a href="/festivals"><div class="card">
+<img src="/static/festival.png">
+<h3>Festivals</h3>
+<p>High crowds, zero worries</p>
+</div></a>
+
+<a href="/public"><div class="card">
+<img src="/static/Toilet.png">
+<h3>Public</h3>
+<p>Confidence in every seat</p>
+</div></a>
+
+</section>
+
+<!-- NEW B2B SECTION -->
+<section class="about reveal" style="background:#f0fdf4;">
+<h2>Built for High-Traffic Environments</h2>
+
+<div style="display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:40px;">
+
+<div class="card">
+<h3>Clubs & Nightlife</h3>
+<p>Improve hygiene & customer experience</p>
+</div>
+
+<div class="card">
+<h3>Festivals & Events</h3>
+<p>Handle thousands of visitors easily</p>
+</div>
+
+<div class="card">
+<h3>Hostels & Camping</h3>
+<p>Upgrade sanitation instantly</p>
+</div>
+
+</div>
+</section>
+
+<section class="features reveal">
+<div><h3>Eco-Friendly 🌱</h3><p>100% biodegradable materials</p></div>
+<div><h3>Flushable 💧</h3><p>Dissolves instantly in water</p></div>
+<div><h3>Hygienic 🧼</h3><p>Better protection than tissue</p></div>
+</section>
+
+<section class="about reveal">
+<h2>Why EcoSeat?</h2>
+<p>
+EcoSeat is designed for real-world hygiene problems — whether traveling, at events, or public spaces.
+</p>
+</section>
+
+<section class="about reveal">
+<h2>Pricing</h2>
+<p><strong>€25 per box</strong> (50 covers)</p>
+<button onclick="goCheckout()">Add to Cart</button>
+<p id="cartCount">Cart: 0</p>
+</section>
+
+<section class="cta reveal">
+<h2>Ready to Upgrade Hygiene?</h2>
+<p>ecoseat@outlook.com | +31 6 15221310</p>
+<button onclick="buyNow()">Order Now</button>
+</section>
+
+<footer>
+<p>© 2026 EcoSeat</p>
+</footer>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<h2>🚀 Order via Email</h2>
+<p>Click below to send order request</p>
+<button onclick="emailOrder()">Send Order</button>
+<button onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<script>
+let cart = 0;
+
+function addToCart() {
+    cart++;
+    document.getElementById("cartCount").innerText = "Cart: " + cart;
+}
+
+function goCheckout(){
+    window.location.href = "/checkout";
+}
+
+function buyNow() {
+    document.getElementById("popup").classList.add("active");
+}
+
+function closePopup() {
+    document.getElementById("popup").classList.remove("active");
+}
+
+function emailOrder(){
+    window.location.href = "mailto:ecoseat@outlook.com?subject=EcoSeat Order&body=Hi, I want to order EcoSeat.";
+}
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+
+function scrollToSection(cls){
+    document.querySelector("." + cls).scrollIntoView({behavior:"smooth"});
+}
+
+window.addEventListener("scroll", function(){
+    document.querySelectorAll(".reveal").forEach(el=>{
+        let top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            el.classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+

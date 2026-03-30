@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+<style>
+body {
+    font-family: Arial;
+    background:#ecfdf5;
+    text-align:center;
+    padding:50px;
+}
+
+.box {
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:300px;
+    margin:auto;
+}
+
+button {
+    padding:15px;
+    margin-top:20px;
+    width:100%;
+    border:none;
+    background:#065f46;
+    color:white;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Checkout</h1>
+
+<div class="box">
+<p>EcoSeat Box (50 covers)</p>
+<h2>€25</h2>
+
+<button onclick="order()">Place Order</button>
+</div>
+
+<script>
+function order(){
+    window.location.href = "mailto:ecoseat@outlook.com?subject=Order EcoSeat&body=I want to order 1 box (€25)";
+}
+</script>
+
+</body>
+</html>
